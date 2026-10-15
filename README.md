@@ -18,7 +18,9 @@ npm run dev
 - 화면: http://localhost:5180
 - API 서버: http://localhost:3001
 
-AI 브리핑을 쓰려면 `.env.example`을 `.env`로 복사하고 `ANTHROPIC_API_KEY`를 채웁니다. (현재는 규칙 기반 정렬만 동작합니다)
+AI 브리핑을 쓰려면 `.env.example`을 `.env`로 복사하고 `ANTHROPIC_API_KEY`를 채웁니다. 키가 없거나 AI 응답이 검증을 통과하지 못하면 규칙 기반 정렬이 대신 표시됩니다.
+
+실험 기록: [docs/FINDINGS.md](docs/FINDINGS.md)
 
 ## 구조
 
@@ -31,6 +33,6 @@ AI 브리핑을 쓰려면 `.env.example`을 `.env`로 복사하고 `ANTHROPIC_AP
 ## 진행 상황
 
 - [x] M1 뼈대: 시나리오 4개, 규칙 엔진, A안 화면, 규칙 기반 대체 정렬
-- [ ] M2 AI 브리핑: LLM 연동, 응답 검증, 로그
+- [x] M2 AI 브리핑: LLM 연동, 응답 검증, 규칙 기반 대체 경로, 로그
 - [ ] M3 사용자 테스트
 - [ ] M4 결과 정리

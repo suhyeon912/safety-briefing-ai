@@ -190,6 +190,27 @@ button {
   color: var(--muted);
 }
 
+.regenerate {
+  margin-left: auto;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.grouped-risks {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  list-style: none;
+  background: #fff4ed;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
 .briefing-notice {
   margin: 8px 0 0;
   font-size: 12px;

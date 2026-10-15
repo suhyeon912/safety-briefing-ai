@@ -33,8 +33,20 @@ export default function App() {
   useEffect(() => {
     setBriefing(null);
     if (!scenarioId || mode !== "B") return;
-    api.briefing(scenarioId).then(setBriefing).catch((e) => setError(String(e)));
+    let cancelled = false;
+    api
+      .briefing(scenarioId)
+      .then((b) => !cancelled && setBriefing(b))
+      .catch((e) => setError(String(e)));
+    return () => {
+      cancelled = true;
+    };
   }, [scenarioId, mode]);
+
+  function regenerate() {
+    setBriefing(null);
+    api.briefing(scenarioId, true).then(setBriefing).catch((e) => setError(String(e)));
+  }
 
   return (
     <div className="app">
@@ -66,7 +78,14 @@ export default function App() {
 
       {view && (
         <main>
-          {mode === "B" && <BriefingPanel briefing={briefing} alarms={view.alarms} />}
+          {mode === "B" && (
+            <BriefingPanel
+              briefing={briefing}
+              alarms={view.alarms}
+              zones={view.zones}
+              onRegenerate={regenerate}
+            />
+          )}
           <ZoneGrid view={view} />
         </main>
       )}

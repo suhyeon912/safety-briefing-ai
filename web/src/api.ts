@@ -9,10 +9,10 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
 export const api = {
   scenarios: () => request<ScenarioSummary[]>("/api/scenarios"),
   scenario: (id: string) => request<ScenarioView>(`/api/scenarios/${id}`),
-  briefing: (scenarioId: string) =>
+  briefing: (scenarioId: string, fresh = false) =>
     request<Briefing>("/api/briefing", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ scenarioId }),
+      body: JSON.stringify({ scenarioId, fresh }),
     }),
 };

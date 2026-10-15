@@ -4,7 +4,8 @@ interface Props {
   briefing: Briefing | null;
   alarms: Alarm[];
   zones: Zone[];
-  onRegenerate: () => void;
+  /** 없으면 "새로 생성" 버튼을 숨긴다(테스트 모드) */
+  onRegenerate?: () => void;
 }
 
 // B안: 화면 상단의 브리핑 패널. AI 응답은 "제안"이며 최종 판단은 사람이 한다.
@@ -23,9 +24,11 @@ export function BriefingPanel({ briefing, alarms, zones, onRegenerate }: Props) 
           {briefing.source === "ai" ? "AI 제안" : "기본 정렬"}
         </span>
         <p className="briefing-summary">{briefing.summary}</p>
-        <button className="regenerate" onClick={onRegenerate} title="AI 브리핑을 새로 생성합니다(비용 발생)">
-          새로 생성
-        </button>
+        {onRegenerate && (
+          <button className="regenerate" onClick={onRegenerate} title="AI 브리핑을 새로 생성합니다(비용 발생)">
+            새로 생성
+          </button>
+        )}
       </div>
       {briefing.notice && <p className="briefing-notice">{briefing.notice}</p>}
 

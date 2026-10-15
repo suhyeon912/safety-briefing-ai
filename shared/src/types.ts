@@ -32,6 +32,8 @@ export interface Scenario {
   description: string;
   /** 이 시나리오로 확인하려는 것 */
   purpose: string;
+  /** 진행자용 기대 답변. 참가자의 "가장 먼저 할 일"을 판정할 때 참고한다 */
+  expectedAction: string;
   readings: Reading[];
 }
 
@@ -62,6 +64,44 @@ export interface ScenarioSummary {
   title: string;
   description: string;
   purpose: string;
+  expectedAction: string;
+}
+
+// ── 사용자 테스트 ─────────────────────────────────────────
+
+export type Condition = "A" | "B";
+
+export interface TrialPlan {
+  scenarioId: string;
+  condition: Condition;
+}
+
+export type Correctness = "맞음" | "부분" | "틀림";
+export type Trust = "예" | "아니오" | "모르겠음";
+
+export interface TrialResult extends TrialPlan {
+  firstNoticed: string;
+  firstAction: string;
+  correctness: Correctness;
+  /** 화면을 가린 뒤 참가자가 답하기 시작할 때까지 걸린 시간(진행자가 버튼으로 기록, 대략값) */
+  answerStartMs: number | null;
+  /** B안에서만: AI 브리핑을 믿고 그대로 행동하겠는가 */
+  trustAi?: Trust;
+  trustReason?: string;
+  note?: string;
+}
+
+export interface TestSession {
+  participantId: string;
+  /** 현장 근무 경험 등 참가자 배경(이름 등 개인정보는 적지 않는다) */
+  background: string;
+  exposureSeconds: number;
+  startedAt: string;
+  finishedAt: string;
+  trials: TrialResult[];
+  preferred: Condition | "비슷함";
+  preferredReason: string;
+  improvement: string;
 }
 
 export interface ScenarioView {

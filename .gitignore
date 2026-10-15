@@ -4,5 +4,6 @@ dist/
 .env.*
 !.env.example
 logs/
+data/test-sessions/
 *.log
 .DS_Store

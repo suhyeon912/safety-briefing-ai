@@ -1,0 +1,18 @@
+{
+  "name": "safety-briefing-ai",
+  "private": true,
+  "description": "여러 안전 경보가 동시에 울릴 때, 무엇을 먼저 봐야 하는지 AI가 정리해 주는 관제 화면 실험",
+  "workspaces": [
+    "shared",
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c blue,green \"npm run dev -w server\" \"npm run dev -w web\"",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w web",
+    "build": "npm run build -w web"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.6"
+  }
+}

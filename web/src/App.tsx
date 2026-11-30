@@ -55,7 +55,9 @@ export default function App() {
   return (
     <div className="app">
       <header className="toolbar">
-        <h1>안전 관제</h1>
+        <h1>
+          안전 관제<span className="tag">가상 데이터</span>
+        </h1>
         <nav className="pages" aria-label="화면 선택">
           <button className={page === "monitor" ? "active" : ""} onClick={() => setPage("monitor")}>
             관제 화면
@@ -94,7 +96,7 @@ export default function App() {
       {error && <p className="error">불러오기 실패: {error}</p>}
 
       {page === "monitor" && view && (
-        <main>
+        <main className={`monitor mode-${mode}`}>
           {mode === "B" && (
             <BriefingPanel
               briefing={briefing}

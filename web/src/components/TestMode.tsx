@@ -154,7 +154,7 @@ export function TestMode({ scenarios }: { scenarios: ScenarioSummary[] }) {
 
   if (phase === "showing" && loaded) {
     return (
-      <div className="test-stage">
+      <div className={`test-stage monitor mode-${loaded.briefing ? "B" : "A"}`}>
         {loaded.briefing && (
           <BriefingPanel briefing={loaded.briefing} alarms={loaded.view.alarms} zones={loaded.view.zones} />
         )}

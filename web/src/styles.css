@@ -164,7 +164,7 @@ button {
 }
 
 /* ── 관제 화면 레이아웃: 창 높이를 채운다 ── */
-main.monitor {
+.monitor {
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -265,24 +265,24 @@ main.monitor {
   margin: 6px -6px 2px;
 }
 
-main.mode-B .zone {
+.mode-B .zone {
   padding-top: 16px;
 }
 
-main.mode-B .zone-head {
+.mode-B .zone-head {
   padding-bottom: 10px;
 }
 
-main.mode-B .sensor {
+.mode-B .sensor {
   min-height: 78px;
   padding: 8px 0 6px;
 }
 
-main.mode-B .sensor-value {
+.mode-B .sensor-value {
   font-size: 22px;
 }
 
-main.mode-B .sensor-chart {
+.mode-B .sensor-chart {
   min-height: 28px;
   margin-top: 2px;
 }
@@ -703,10 +703,39 @@ button.primary:disabled {
   background: var(--bg);
 }
 
-
 .test-panel input:not([type="radio"]),
 .test-panel textarea,
 .test-panel select {
   background: var(--panel-2);
   color: var(--text);
+}
+
+.test-panel button:not(.primary) {
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.test-panel button:not(.primary):disabled {
+  color: var(--faint);
+  cursor: not-allowed;
+}
+
+.test-panel input:not([type="radio"]):focus,
+.test-panel textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.test-panel input[type="radio"] {
+  accent-color: var(--accent);
+}
+
+.test-panel summary {
+  cursor: pointer;
+  color: var(--muted);
 }
